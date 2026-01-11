@@ -1,18 +1,50 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Mail, Lock } from 'lucide-react';
+import { ArrowLeft, Mail, Lock, AlertCircle } from 'lucide-react';
 
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock login logic
-    if (email && password) {
-      navigate('/dashboard');
+    setError('');
+
+    // Admin Hardcoded Login
+    if (email === 'admin@zevehub.com' && password === 'admin') {
+        const adminUser = {
+            id: 'admin',
+            name: 'Administrador',
+            email: 'admin@zevehub.com',
+            role: 'admin',
+            status: 'active'
+        };
+        localStorage.setItem('zevehub_currentUser', JSON.stringify(adminUser));
+        navigate('/dashboard');
+        return;
     }
+
+    // Check Mock Database
+    const users = JSON.parse(localStorage.getItem('zevehub_users') || '[]');
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+        if (user.status === 'pending') {
+            setError('Sua conta ainda não foi aprovada pelo administrador.');
+            return;
+        } else if (user.status === 'rejected') {
+             setError('Sua solicitação de conta foi rejeitada.');
+             return;
+        } else {
+            localStorage.setItem('zevehub_currentUser', JSON.stringify(user));
+            navigate('/dashboard');
+            return;
+        }
+    }
+
+    setError('E-mail ou senha inválidos.');
   };
 
   return (
@@ -42,6 +74,12 @@ export default function Login() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-md flex items-center gap-2">
+                <AlertCircle size={16} />
+                {error}
+            </div>
+          )}
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700">

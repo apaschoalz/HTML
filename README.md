@@ -6,10 +6,20 @@ Este projeto é um clone funcional do Zeve Hub, desenvolvido com **React**, **Vi
 
 *   **Landing Page:** Cópia fiel da página inicial do Zeve Hub.
 *   **Autenticação (Mock):**
-    *   **Login:** Página de login funcional (`/login`). Aceita qualquer credencial para fins de teste.
-    *   **Cadastro:** Página de registro funcional (`/register`).
-*   **Dashboard:** Painel administrativo (`/dashboard`) com barra lateral, grid de estatísticas e gráficos simulados.
-*   **Navegação:** Roteamento completo via `react-router-dom` conectando todas as páginas.
+    *   **Login:** Página de login funcional (`/login`).
+    *   **Cadastro:** Página de registro funcional (`/register`). Novos usuários ficam com status **"Pendente"** até serem aprovados pelo administrador.
+*   **Painel Administrativo:**
+    *   Usuários com perfil de administrador podem acessar a aba **"Aprovações"** no Dashboard para liberar ou rejeitar novos cadastros.
+*   **Dashboard Interativo:**
+    *   Navegação lateral funcional (Visão Geral, Carteira, Robôs, Configurações).
+    *   Visualização de estatísticas e gráficos simulados.
+
+## 🔐 Acesso Administrativo
+
+Para acessar as funções de administrador (aprovar contas):
+
+*   **E-mail:** `admin@zevehub.com`
+*   **Senha:** `admin`
 
 ## 🚀 Como visualizar o preview (Localmente)
 
