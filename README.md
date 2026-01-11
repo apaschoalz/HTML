@@ -1,6 +1,15 @@
 # Zeve Hub Clone
 
-Este projeto é um clone da landing page do Zeve Hub, desenvolvido com **React**, **Vite** e **Tailwind CSS**.
+Este projeto é um clone funcional do Zeve Hub, desenvolvido com **React**, **Vite** e **Tailwind CSS**. O projeto inclui não apenas a Landing Page, mas também um fluxo completo de autenticação simulada e um Dashboard.
+
+## 🚀 Funcionalidades
+
+*   **Landing Page:** Cópia fiel da página inicial do Zeve Hub.
+*   **Autenticação (Mock):**
+    *   **Login:** Página de login funcional (`/login`). Aceita qualquer credencial para fins de teste.
+    *   **Cadastro:** Página de registro funcional (`/register`).
+*   **Dashboard:** Painel administrativo (`/dashboard`) com barra lateral, grid de estatísticas e gráficos simulados.
+*   **Navegação:** Roteamento completo via `react-router-dom` conectando todas as páginas.
 
 ## 🚀 Como visualizar o preview (Localmente)
 
@@ -41,13 +50,10 @@ Para colocar o site no ar, você primeiro precisa gerar a versão de produção.
         2.  Rode o comando: `vercel`
         3.  Siga as instruções no terminal.
 
-    *   **GitHub Pages:**
-        1.  Faça o push do código para o GitHub.
-        2.  Configure o GitHub Actions ou use o pacote `gh-pages` para publicar a pasta `dist`.
-
 ## 🛠️ Tecnologias Usadas
 
 *   [React](https://react.dev/)
 *   [Vite](https://vitejs.dev/)
 *   [Tailwind CSS](https://tailwindcss.com/)
+*   [React Router Dom](https://reactrouter.com/) (Navegação)
 *   [Lucide React](https://lucide.dev/) (Ícones)

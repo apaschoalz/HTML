@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Rocket, Play, CheckCircle, MessageCircle } from 'lucide-react';
 
 export default function Hero() {
@@ -37,10 +38,10 @@ export default function Hero() {
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-          <button className="flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-xl shadow-blue-600/20 hover:scale-105">
+          <Link to="/register" className="flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-xl shadow-blue-600/20 hover:scale-105">
             Começar Gratuitamente
             <Rocket size={20} />
-          </button>
+          </Link>
 
           <button className="flex items-center gap-2 px-8 py-4 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-xl border border-gray-200 transition-all hover:border-gray-300">
             <Play size={20} className="fill-current" />
